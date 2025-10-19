@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OPEN BOOK FAIR — Grimm's Kindergarten</title>
+  <style>
+    :root {
+      --blue-dark: #002147;
+      --blue-mid: #0078D7;
+      --text-body: #002147;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Poppins', sans-serif;
+    }
+    body {
+      margin:0;
+      font-family: var(--font-sans);
+      color: var(--text-body);
+      background: url('https://i.postimg.cc/x8vnRdsR/Background-body.png') center center no-repeat fixed;
+      background-size: cover;
+      background-attachment: fixed;
+      background-color: #ffffff;
+      text-align: center;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--blue-dark);
+      color: #fff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0.5rem 2rem;
+      height: 150px;
+    }
+    .center-content {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 3;
+    }
+    .center-content h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 2px;
+      margin: 0;
+    }
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 0.3rem;
+      width: min(900px, 90vw);
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+    nav a:after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      width: 60%;
+      height: 2px;
+      background: #fff;
+      transition: transform .25s;
+    }
+    nav a:hover:after { transform: translateX(-50%) scaleX(1); }
+
+    /* LOGO HEADER */
+    .header-right {
+      display: flex;
+      align-items: center;
+      position: absolute;
+      right: 2rem;
+      top: 10px;
+      z-index: 1;
+    }
+    .header-right a img {
+      height: 200px;
+      width: auto;
+      opacity: 0;
+      transform: translateX(30px);
+      animation: slideIn 1s ease forwards;
+    }
+    @keyframes slideIn { from {opacity: 0; transform: translateX(30px);} to {opacity: 1; transform: translateX(0);} }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 10% 2rem;
+      color: var(--blue-mid);
+      text-align: center;
+      height: 100vh;
+      justify-content: center;
+    }
+    .hero h2 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.5rem; }
+    .hero h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(3rem, 8vw, 5rem); margin: 0.25rem 0; text-transform: uppercase; }
+
+    /* SECTIONS BASE */
+    html{scroll-behavior:smooth}
+    .section{padding: 3rem 0; scroll-margin-top: 100px; margin-top: 50vh;}
+    .section.alt{background:rgba(246,248,251,0.8)}
+    .container{max-width:1100px;margin:0 auto;padding:0 10%}
+    .section-title{font-family:var(--font-serif);font-weight:600;color:var(--blue-dark);font-size:clamp(1.8rem,3.2vw,2.25rem);margin:0 0 1.5rem}
+
+    /* TIMELINE (reduced spacing) */
+    .timeline{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+    .timeline li{display:grid;grid-template-columns:80px 1fr 160px;gap:0.6rem;align-items:center;padding:.5rem .75rem;border:1px solid #e5e7eb;border-radius:.6rem;background:rgba(255,255,255,0.9)}
+    .timeline .time{font-family:var(--font-sans);font-weight:600;color:var(--blue-dark)}
+    .timeline .evt{font-family:var(--font-serif);font-weight:600;color:var(--blue-mid)}
+    .timeline .loc{font-family:var(--font-sans);color:#475569;justify-self:end}
+
+    /* CARDS (if needed elsewhere) */
+    .cards{display:grid;grid-template-columns:1fr;gap:1rem}
+    @media(min-width:768px){.cards{grid-template-columns:repeat(3,1fr)}}
+    .card{border:1px solid #e5e7eb;border-radius:1rem;padding:1rem;background:rgba(255,255,255,0.9);text-align:center;transition:transform .25s, box-shadow .25s}
+    .card:hover{transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,0,0,.08)}
+    .card .logo{width:100%;height:90px;border:1px dashed #cbd5e1;border-radius:.75rem;margin-bottom:.75rem;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-family:var(--font-sans)}
+
+    /* MAP GRID */
+    .mapgrid{display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:start}
+    @media(min-width:900px){.mapgrid{grid-template-columns:1.2fr .8fr}}
+    .map.ph{height:260px;border:1px dashed #cbd5e1;border-radius:1rem;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-family:var(--font-sans);background:rgba(255,255,255,0.9)}
+    .details ul{list-style:none;padding:0;margin:0 0 1rem}
+    .details li{margin:.4rem 0}
+
+    /* VISITORS (mosaic) */
+    .visitors .mosaic{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+      align-items:stretch;
+    }
+    @media(max-width:900px){ .visitors .mosaic{ grid-template-columns:1fr; } }
+
+    .tile{
+      border-radius:1rem;
+      overflow:hidden;
+      min-height:280px;
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:2rem;
+    }
+    .tile.img{
+      background-size:cover;
+      background-position:center;
+      border:none;
+      min-height:320px;
+    }
+    .tile .inner{
+      max-width:520px;
+      margin:0 auto;
+    }
+    .tile h3{
+      font-family: var(--font-serif);
+      font-weight:600;
+      font-size:clamp(1.3rem,2.2vw,1.75rem);
+      color:var(--blue-dark);
+      margin:0 0 .5rem;
+    }
+    .tile p{
+      margin:.25rem 0 1rem;
+      color:#475569;
+    }
+    .logos{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.75rem 1rem;
+      justify-content:center;
+      margin:.25rem 0 0;
+    }
+    .logos img{
+      width:72px; height:72px; object-fit:contain;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.06));
+      background:#fff; border-radius:.5rem; padding:.35rem;
+      border:1px solid #eef2f7;
+    }
+
+    /* FOOTER & REVEAL */
+    .footer{border-top:1px solid #e5e7eb;padding:1.25rem 0;color:#64748b;background:rgba(255,255,255,0.85)}
+    .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1; transform:translateY(0)}
+
+    @media(max-width:900px){
+      header{height:auto; padding:.5rem 1rem}
+      .header-right a img{height:120px}
+      nav{gap:1rem}
+    }
+    .header-right a { pointer-events: none; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="center-content">
+      <h1>OPEN BOOK FAIR</h1>
+      <nav>
+        <a href="#home">Main page</a>
+        <a href="#program">Agenda</a>
+        <a href="#mapinfo">Map Information</a>
+        <a href="#visitors">Discover our visitors</a>
+        <a href="#location">Location</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a href="https://postimg.cc/jL4s05WS" target="_blank">
+        <img src="https://i.postimg.cc/nc6Mm9pB/Sin-ti-tulo-4-30-SANMATEO-GRIMMS.png" alt="Grimm's Logo"/>
+      </a>
+    </div>
+  </header>
+
+  <span id="home" class="anchor"></span>
+
+  <!-- HERO -->
+  <section class="hero reveal">
+    <h2>LITERATURE</h2>
+    <h1>Get inspired by the power of reading!</h1>
+  </section>
+
+  <!-- PROGRAM -->
+  <section id="program" class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Program of the Day</h2>
+      <ul class="timeline">
+        <li><span class="time">10:00</span><span class="evt">Opening Ceremony</span><span class="loc">Main Stage</span></li>
+        <li><span class="time">10:30</span><span class="evt">Story Time</span><span class="loc">Kids Zone</span></li>
+        <li><span class="time">11:30</span><span class="evt">Meet the Author</span><span class="loc">Auditorium</span></li>
+        <li><span class="time">13:00</span><span class="evt">Creative Workshop</span><span class="loc">Room A</span></li>
+        <li><span class="time">15:00</span><span class="evt">Awards & Closing</span><span class="loc">Main Stage</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VISITORS -->
+  <section id="visitors" class="section alt reveal visitors">
+    <div class="container">
+      <h2 class="section-title">Discover Our Visitors</h2>
+
+      <!-- Row 1: Editorial -->
+      <div class="mosaic">
+        <div class="tile img" style="background-image:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop');"></div>
+        <div class="tile">
+          <div class="inner">
+            <h3>Editorial</h3>
+            <p>Nuevos lanzamientos, colecciones para primeros lectores y clásicos imperdibles.</p>
+            <div class="logos">
+              <img loading="lazy" src="https://i.postimg.cc/kGc3Gnq8/CATAPLUM-LIBROS.png" alt="Cataplum Libros">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Jardines infantiles (alternado) -->
+      <div class="mosaic" style="margin-top:1rem;">
+        <div class="tile">
+          <div class="inner">
+            <h3>Jardines infantiles</h3>
+            <p>Cuentacuentos y experiencias lúdicas para los más pequeños.</p>
+            <div class="logos">
+              <img loading="lazy" src="https://i.postimg.cc/SNSb5zff/TALENTINO.png" alt="Talentino">
+            </div>
+          </div>
+        </div>
+        <div class="tile img" style="background-image:url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop');"></div>
+      </div>
+
+      <!-- Row 3: Librerías -->
+      <div class="mosaic" style="margin-top:1rem;">
+        <div class="tile img" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop');"></div>
+        <div class="tile">
+          <div class="inner">
+            <h3>Librerías</h3>
+            <p>Curaduría temática y recomendaciones para toda la familia.</p>
+            <div class="logos">
+              <img loading="lazy" src="https://i.postimg.cc/zvjZvJ8p/BOOKS-amp-BOOKS.png" alt="Books & Books">
+              <img loading="lazy" src="https://i.postimg.cc/7hV8hxwM/FONDO-DE-CULTURA-ECON-MICA.png" alt="Fondo de Cultura Económica">
+              <img loading="lazy" src="https://i.postimg.cc/KcryJ5Bt/LA-HORA-DEL-CUENTO.png" alt="La Hora del Cuento">
+              <img loading="lazy" src="https://i.postimg.cc/y6XzvTc8/LAZOS-LIBROS.png" alt="Lazos Libros">
+              <img loading="lazy" src="https://i.postimg.cc/Dyv3DbPr/LEXUS-KIDS.png" alt="Lexus Kids">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Juegos & más -->
+      <div class="mosaic" style="margin-top:1rem;">
+        <div class="tile">
+          <div class="inner">
+            <h3>Juegos & más</h3>
+            <p>LEGO®, juegos didácticos, moda, morrales y centros de fiestas.</p>
+            <div class="logos">
+              <img loading="lazy" src="https://i.postimg.cc/258wNrXX/LA-CASA-EN-EL-RBOL.png" alt="La Casa en el Árbol">
+              <img loading="lazy" src="https://i.postimg.cc/2ymNCqRW/JUGANDO-Y-EDUCANDO.png" alt="Jugando y Educando">
+              <img loading="lazy" src="https://i.postimg.cc/QNkr0q18/KUPA.png" alt="KUPA">
+              <img loading="lazy" src="https://i.postimg.cc/nVYt01Bv/LEGO.png" alt="LEGO">
+            </div>
+          </div>
+        </div>
+        <div class="tile img" style="background-image:url('https://images.unsplash.com/photo-1585386959984-a4155223168f?q=80&w=1200&auto=format&fit=crop');"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION / MAP -->
+  <span id="map" class="anchor"></span>
+  <section id="location" class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Map & Location</h2>
+      <div class="mapgrid">
+        <div class="map ph scroll-target" id="mapinfo">Map / Image placeholder</div>
+        <div class="details">
+          <ul>
+            <li><strong>Address:</strong> Grimm's Kindergarten — Main Campus</li>
+            <li><strong>Entrances:</strong> Main Gate, Auditorium, Kids Zone</li>
+            <li><strong>Parking:</strong> On-site & nearby street parking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRA SECTIONS (if needed later) -->
+  <section id="families" class="section alt reveal">
+    <div class="container">
+      <h2 class="section-title">Kids & Families</h2>
+      <div class="cards">
+        <article class="card"><div class="logo ph">📚</div><h3>Story Time</h3><p>Reading circles for all ages.</p></article>
+        <article class="card"><div class="logo ph">🎨</div><h3>Craft Corner</h3><p>Make your own bookmarks.</p></article>
+        <article class="card"><div class="logo ph">🧩</div><h3>Puzzle Zone</h3><p>Literacy games & challenges.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenge" class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Reading Challenge</h2>
+      <p>Collect <strong>5 stamps</strong> from different booths and win a surprise! Visit the Info Desk to redeem your prize.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <small>© <span id="year"></span> Grimm's Kindergarten — An Inspired School</small>
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      })
+    }, {threshold: 0.15});
+
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
